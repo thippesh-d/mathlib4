@@ -1,4 +1,11 @@
 /-
+Copyright (c) 2026 The Authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude Code
+-/
+module
+
+/-!
 A small formalisation of parts of the Constitution of India (text as on 10 September 2026).
 
 Scope.  This is not the whole Constitution (which has 395+ articles and 12 Schedules); it
@@ -14,6 +21,8 @@ Judicial doctrines (e.g. the basic structure doctrine) are *not* in the text and
 modelled as an explicit, separate hypothesis (`BasicStructure`), never as part of the text.
 No Mathlib import: this file only needs Lean core.
 -/
+
+@[expose] public section
 
 namespace IndianConstitution
 
@@ -190,7 +199,7 @@ theorem amend_art14_needs_no_states (b : AmendmentBill)
   refine ⟨h1, h2, ?_, hp, ha⟩
   rintro ⟨q, hq, hE⟩
   rw [hc] at hq
-  simp at hq
+  simp only [List.mem_singleton] at hq
   subst hq
   exact absurd hE art14_not_entrenched
 
@@ -273,7 +282,8 @@ Art. 368 **and** it changes no provision in the protected core. -/
 def AmendmentBill.EffectiveWithDoctrine (core : BasicStructure) (b : AmendmentBill) : Prop :=
   b.TakesEffect ∧ ∀ p ∈ b.changes, ¬ core p
 
-/-- The doctrine only ever restricts: anything effective with the doctrine is effective by the text. -/
+/-- The doctrine only ever restricts: anything effective with the doctrine is effective by the text.
+-/
 theorem effectiveWithDoctrine_implies_takesEffect (core : BasicStructure) (b : AmendmentBill)
     (h : b.EffectiveWithDoctrine core) : b.TakesEffect := h.1
 

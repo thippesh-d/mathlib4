@@ -1,4 +1,11 @@
 /-
+Copyright (c) 2026 The Authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude Code
+-/
+module
+
+/-!
 Semantic model of Part VIII (The Union Territories, Arts. 239–242), Part IX (The Panchayats,
 Arts. 243–243O), Part IXA (The Municipalities, Arts. 243P–243ZG), Part IXB (The Co-operative
 Societies, Arts. 243ZH–243ZT) and Part X (The Scheduled and Tribal Areas, Arts. 244–244A) of the
@@ -7,6 +14,8 @@ Constitution of India (text as on 10 September 2026).
 Reservation and size rules are stated as exact numeric constraints on seat counts (with
 "one-third" written as `3 * x ≥ y`).  No Mathlib import.
 -/
+
+@[expose] public section
 
 namespace IndianConstitutionPartsVIII_IX_X
 
@@ -43,12 +52,14 @@ instance (p : Nat) : Decidable (IntermediateTierRequired p) := by
 theorem twenty_lakh_boundary : ¬ IntermediateTierRequired 20 ∧ IntermediateTierRequired 21 := by
   decide
 
-/-- Art. 243E(1): every Panchayat continues for five years from its first meeting. (Art. 243C(2): all seats are filled by direct election; 243C(5)(b): intermediate and
+/-- Art. 243E(1): every Panchayat continues for five years from its first meeting. (Art. 243C(2):
+all seats are filled by direct election; 243C(5)(b): intermediate and
 district Chairpersons are elected by and from the elected members.) -/
 def Art243E_TermYears : Nat := 5
 
 /-- Art. 243D(1)–(3): the seat reservation counts.  Given `total` seats filled by direct election,
-`sc` and `st` reserved for Scheduled Castes and Tribes, `scWomen` and `stWomen` of those reserved for
+`sc` and `st` reserved for Scheduled Castes and Tribes, `scWomen` and `stWomen` of those reserved
+for
 women, and `women` reserved for women overall (including SC/ST women), the Constitution requires
  * not less than one-third of the SC seats to be for SC women (cl. (2)),
  * not less than one-third of the ST seats to be for ST women (cl. (2)),
@@ -80,14 +91,16 @@ theorem women_at_least_ceil_third (p : SeatPlan) (h : p.Valid) : p.total ≤ 3 *
 
 /-- Art. 243D(4): at least one-third of the Chairperson offices at each level are reserved for
 women (Proviso 2), with rotation. -/
-def ChairpersonWomenOK (womenOffices totalOffices : Nat) : Prop := AtLeastOneThird womenOffices totalOffices
+def ChairpersonWomenOK (womenOffices totalOffices : Nat) : Prop :=
+    AtLeastOneThird womenOffices totalOffices
 
 /-- Art. 243E(1),(3),(4): five-year term; an election must be completed before expiry or within
 six months of dissolution; a successor body serves only the remainder of the term. -/
 def PanchayatElectionOnTime (monthsSinceDissolution : Nat) (remainderMonths : Nat) : Prop :=
   monthsSinceDissolution ≤ 6 ∨ remainderMonths < 6
 
-theorem election_within_six_months : PanchayatElectionOnTime 6 12 ∧ ¬ PanchayatElectionOnTime 7 12 := by
+theorem election_within_six_months : PanchayatElectionOnTime 6 12 ∧
+    ¬ PanchayatElectionOnTime 7 12 := by
   unfold PanchayatElectionOnTime; decide
 
 theorem short_remainder_needs_no_election : PanchayatElectionOnTime 20 5 := by
@@ -102,7 +115,8 @@ theorem replacement_term_example : replacementTermMonths 24 = 36 := by decide
 Panchayat membership merely for being under twenty-five. -/
 def DisqualifiedByAge243F (age : Nat) : Bool := decide (age < 21)
 
-theorem twenty_one_boundary : DisqualifiedByAge243F 21 = false ∧ DisqualifiedByAge243F 20 = true := by
+theorem twenty_one_boundary : DisqualifiedByAge243F 21 = false ∧ DisqualifiedByAge243F 20 = true :=
+    by
   decide
 
 /-- Art. 243I: Finance Commissions are constituted at the expiration of every fifth year. -/

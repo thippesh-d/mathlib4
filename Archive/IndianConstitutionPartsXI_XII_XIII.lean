@@ -1,4 +1,11 @@
 /-
+Copyright (c) 2026 The Authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude Code
+-/
+module
+
+/-!
 Semantic model of Part XI (Relations between the Union and the States, Arts. 245–263), Part XII
 (Finance, Property, Contracts and Suits, Arts. 264–300A) and Part XIII (Trade, Commerce and
 Intercourse, Arts. 301–307) of the Constitution of India (text as on 10 September 2026).
@@ -8,6 +15,8 @@ laws (Arts. 251, 254), the Goods and Services Tax Council's weighted voting (Art
 Finance Commission (Art. 280), borrowing (Arts. 292–293) and the right to property (Art. 300A).
 No Mathlib import.
 -/
+
+@[expose] public section
 
 namespace IndianConstitutionPartsXI_XII_XIII
 
@@ -59,8 +68,10 @@ theorem residuary_is_parliaments : mayLegislate .parliament .residuary = true �
 theorem parliament_needs_special_reason_for_state_list :
     mayLegislate .parliament .stateList = false := rfl
 
-theorem emergency_opens_state_list : mayLegislate .parliament .stateList { emergencyInOperation := true } = true := rfl
-theorem treaty_opens_state_list : mayLegislate .parliament .stateList { implementsTreaty := true } = true := rfl
+theorem emergency_opens_state_list : mayLegislate .parliament .stateList { emergencyInOperation :=
+    true } = true := rfl
+theorem treaty_opens_state_list : mayLegislate .parliament .stateList { implementsTreaty :=
+    true } = true := rfl
 theorem council_resolution_opens_state_list :
     mayLegislate .parliament .stateList { councilResolutionInForce := true } = true := rfl
 
@@ -71,7 +82,8 @@ def CouncilResolution249Passes (yes no : Nat) : Prop := 2 * (yes + no) ≤ 3 * y
 instance (y n : Nat) : Decidable (CouncilResolution249Passes y n) := by
   unfold CouncilResolution249Passes; infer_instance
 
-theorem resolution_249_example : CouncilResolution249Passes 20 10 ∧ ¬ CouncilResolution249Passes 19 10 := by
+theorem resolution_249_example : CouncilResolution249Passes 20 10 ∧
+    ¬ CouncilResolution249Passes 19 10 := by
   decide
 
 /-- Art. 249(2): a resolution lasts at most one year, but may be renewed year by year.
@@ -105,7 +117,8 @@ theorem presidential_assent_lets_state_law_prevail :
 /-- Art. 254(2) proviso: Parliament can override the State law at any time by new legislation. -/
 theorem parliament_can_override_later : repugnancy254 true true true = .parliament := rfl
 
-/-- Art. 251: for matters Parliament legislated on under Arts. 249/250, the Union law prevails over a
+/-- Art. 251: for matters Parliament legislated on under Arts. 249/250, the Union law prevails over
+a
 repugnant State law, but only *so long as* the Union law has effect — the State law is merely
 inoperative, not void. -/
 inductive Status251 | operative | inoperative
@@ -120,7 +133,8 @@ theorem state_law_revives_when_union_law_lapses (r : Bool) :
 /-- Art. 255: a missing recommendation or previous sanction does not invalidate an Act if the right
 authority later gave assent (Governor's recommendation: assent by Governor or President; the
 President's sanction: assent by the President). -/
-def Art255Saves (requiredFromPresident : Bool) (assentedByPresident assentedByGovernor : Bool) : Bool :=
+def Art255Saves (requiredFromPresident : Bool) (assentedByPresident assentedByGovernor : Bool) :
+    Bool :=
   if requiredFromPresident then assentedByPresident else (assentedByPresident || assentedByGovernor)
 
 theorem governor_recommendation_can_be_cured_by_either :
@@ -140,7 +154,8 @@ def UnionMayDirectStateForCompliance : Bool := true
 
 /-- Art. 262(2): Parliament may by law oust the jurisdiction of all courts (including the Supreme
 Court) over inter-State water disputes. -/
-def CourtsMayHearWaterDispute (parliamentOustedJurisdiction : Bool) : Bool := !parliamentOustedJurisdiction
+def CourtsMayHearWaterDispute (parliamentOustedJurisdiction : Bool) : Bool :=
+    !parliamentOustedJurisdiction
 
 theorem water_disputes_can_be_ousted : CourtsMayHearWaterDispute true = false := rfl
 
@@ -186,7 +201,8 @@ theorem centre_yes_needs_five_eighths (n y : Nat) :
 
 /-- States can therefore block a decision with just over three-eighths of the States opposing:
 out of 8 voting States, 3 opposing (5 yes) is exactly enough to pass, 4 opposing is not. -/
-theorem three_eighths_blocking : GSTDecisionPasses true 8 5 ∧ ¬ GSTDecisionPasses true 8 4 := by decide
+theorem three_eighths_blocking : GSTDecisionPasses true 8 5 ∧ ¬ GSTDecisionPasses true 8 4 := by
+    decide
 
 /-- States alone (without the Centre) cannot pass anything, even unanimously. -/
 theorem unanimous_states_not_enough : ¬ GSTDecisionPasses false 29 29 := by decide
@@ -205,9 +221,11 @@ def StateMayBorrow (outstandingUnionLoanOrGuarantee : Bool) (unionConsent : Bool
 theorem state_needs_consent_while_indebted_to_union : StateMayBorrow true false = false := rfl
 theorem state_free_when_no_union_loan (c : Bool) : StateMayBorrow false c = true := rfl
 
-/-- Art. 299(1): contracts are made in the name of the President or the Governor; Art. 299(2): neither
+/-- Art. 299(1): contracts are made in the name of the President or the Governor; Art. 299(2):
+neither
 is personally liable, nor is any person executing the contract on their behalf. -/
-def ContractFormValid (expressedInNameOfPresidentOrGovernor : Bool) (executedByAuthorisedPerson : Bool) : Bool :=
+def ContractFormValid (expressedInNameOfPresidentOrGovernor : Bool) (executedByAuthorisedPerson :
+    Bool) : Bool :=
   expressedInNameOfPresidentOrGovernor && executedByAuthorisedPerson
 
 def PersonallyLiable299 (_isPresidentOrGovernorOrExecutor : Bool) : Bool := false
@@ -236,7 +254,8 @@ def TradeFree (restrictedByParliament302 restrictedByState304 : Bool) : Bool :=
 /-- Art. 303(1): neither Parliament nor a State may, by virtue of a Seventh Schedule entry on trade
 and commerce, give preference to one State over another or discriminate between States — except
 when Parliament declares that this is necessary for dealing with scarcity of goods (Art. 303(2)). -/
-def PreferenceBetweenStatesAllowed (parliamentDeclaresScarcity : Bool) : Bool := parliamentDeclaresScarcity
+def PreferenceBetweenStatesAllowed (parliamentDeclaresScarcity : Bool) : Bool :=
+    parliamentDeclaresScarcity
 
 theorem no_preference_without_scarcity_declaration :
     PreferenceBetweenStatesAllowed false = false := rfl

@@ -1,4 +1,11 @@
 /-
+Copyright (c) 2026 The Authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude Code
+-/
+module
+
+/-!
 Semantic model of selected provisions of Part V (The Union, Arts. 52–151) of the Constitution of
 India (text as on 10 September 2026): the President and Vice-President (Chapter I), Parliament
 (Chapter II), legislative procedure, ordinances (Chapter III) and the appointment/removal rules of
@@ -12,6 +19,8 @@ Not modelled: the Comptroller and Auditor-General (Arts. 148–151), financial p
 (Arts. 112–117), privileges (Arts. 105–106), the jurisdiction of the Supreme Court
 (Arts. 131–144), pardons (Art. 72) and the full oaths.   No Mathlib import.
 -/
+
+@[expose] public section
 
 namespace IndianConstitutionPartV
 
@@ -48,7 +57,8 @@ def PresidentEligible (citizen : Bool) (age : Nat) (qualifiedForHoP holdsOfficeO
   citizen = true ∧ 35 ≤ age ∧ qualifiedForHoP = true ∧ holdsOfficeOfProfit = false
 
 /-- Art. 66(3),(4): Vice-President; must be qualified for the Council of States. -/
-def VicePresidentEligible (citizen : Bool) (age : Nat) (qualifiedForCoS holdsOfficeOfProfit : Bool) :
+def VicePresidentEligible (citizen : Bool) (age : Nat) (qualifiedForCoS holdsOfficeOfProfit :
+    Bool) :
     Prop :=
   citizen = true ∧ 35 ≤ age ∧ qualifiedForCoS = true ∧ holdsOfficeOfProfit = false
 

@@ -1,4 +1,11 @@
 /-
+Copyright (c) 2026 The Authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude Code
+-/
+module
+
+/-!
 Semantic model of selected provisions of Part VI (The States, Arts. 152–237) of the Constitution of
 India (text as on 10 September 2026): the Governor, the State Council of Ministers, State
 Legislatures, how State Bills become law (including reservation for the President), ordinances,
@@ -11,6 +18,8 @@ financial procedure (Arts. 202–207), privileges (Arts. 194–195), the Panchay
 subordinate courts beyond Art. 233, and the Governor's special responsibilities under Art. 371.
 No Mathlib import.
 -/
+
+@[expose] public section
 
 namespace IndianConstitutionPartVI
 
@@ -44,7 +53,8 @@ seat is vacated on entering office), no other office of profit, and his emolumen
 allowances are not diminished during his term. -/
 def EmolumentsNotDiminished (before after : Nat) : Prop := before ≤ after
 
-theorem emoluments_example : EmolumentsNotDiminished 100 100 ∧ ¬ EmolumentsNotDiminished 100 90 := by
+theorem emoluments_example : EmolumentsNotDiminished 100 100 ∧ ¬ EmolumentsNotDiminished 100 90 :=
+    by
   unfold EmolumentsNotDiminished; decide
 
 /-! ## Art. 163–164: Council of Ministers -/
@@ -129,7 +139,8 @@ theorem governor_nominates_one_sixth :
 during an Emergency Parliament may extend by at most one year at a time and never beyond six
 months after the Emergency ceases.  The Council is not subject to dissolution; one-third retire
 every second year (Art. 172(2)). -/
-def AssemblyTermExtensionOK (emergencyInOperation : Bool) (extensionMonths monthsBeyondEmergency : Nat) :
+def AssemblyTermExtensionOK (emergencyInOperation : Bool) (extensionMonths monthsBeyondEmergency :
+    Nat) :
     Prop :=
   emergencyInOperation = true ∧ extensionMonths ≤ 12 ∧ monthsBeyondEmergency ≤ 6
 
@@ -232,7 +243,8 @@ theorem six_month_reconsideration : ReconsiderationInTime 6 ∧ ¬ Reconsiderati
 /-- Art. 213(1) proviso: the Governor may not promulgate an Ordinance without instructions from
 the President in three cases (previous-sanction Bills, Bills he would have reserved, and laws
 needing the President's assent to be valid). -/
-def OrdinanceNeedsPresidentInstructions (needsPreviousSanction wouldReserve invalidWithoutAssent : Bool) :
+def OrdinanceNeedsPresidentInstructions (needsPreviousSanction wouldReserve invalidWithoutAssent :
+    Bool) :
     Bool := needsPreviousSanction || wouldReserve || invalidWithoutAssent
 
 theorem reserved_type_ordinance_needs_instructions (a c : Bool) :

@@ -1,4 +1,11 @@
 /-
+Copyright (c) 2026 The Authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude Code
+-/
+module
+
+/-!
 Semantic model of Part XVIII (Emergency Provisions, Arts. 352–360) of the Constitution of India
 (text as on 10 September 2026): national emergency (Art. 352), its effects (Arts. 353, 354, 358,
 359), the duty of the Union (Art. 355), President's rule in a State (Arts. 356–357) and
@@ -9,6 +16,8 @@ Whether the President is "satisfied" is not modelled; Art. 352(3) (written decis
 Union Cabinet) is.  The Punjab provisos of Arts. 356(4) and 356(5) (1987) are omitted.
 No Mathlib import.
 -/
+
+@[expose] public section
 
 namespace IndianConstitutionPartXVIII
 
@@ -204,7 +213,8 @@ def Art356Permits : Power356 → Bool
   | _ => true
 
 theorem high_courts_protected_in_presidents_rule :
-    Art356Permits .highCourtPowers = false ∧ Art356Permits .highCourtProvisions = false := ⟨rfl, rfl⟩
+    Art356Permits .highCourtPowers = false ∧ Art356Permits .highCourtProvisions = false := ⟨rfl,
+        rfl⟩
 
 /-- Art. 356(3): a Proclamation ceases at the end of two months unless approved by both
 Houses (ordinary majority). -/

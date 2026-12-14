@@ -1,4 +1,11 @@
 /-
+Copyright (c) 2026 The Authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude Code
+-/
+module
+
+/-!
 Semantic model of Part XIX (Miscellaneous, Arts. 361–367), Part XXI (Temporary, Transitional and
 Special Provisions, Arts. 369–392) and Part XXII (Short title, commencement, authoritative Hindi
 text and repeals, Arts. 393–395) of the Constitution of India (text as on 10 September 2026).
@@ -7,6 +14,8 @@ text and repeals, Arts. 393–395) of the Constitution of India (text as on 10 S
 
 Dates are `yyyymmdd` natural numbers.  No Mathlib import.
 -/
+
+@[expose] public section
 
 namespace IndianConstitutionPartsXIX_XXI_XXII
 
@@ -36,14 +45,17 @@ def ProceedingAllowed (p : Proceeding) (monthsSinceNotice : Nat) : Bool :=
 
 theorem no_criminal_proceedings_in_office : ProceedingAllowed .criminal 100 = false := rfl
 theorem civil_suit_needs_two_months_notice :
-    ProceedingAllowed .civilPersonal 1 = false ∧ ProceedingAllowed .civilPersonal 2 = true := by decide
+    ProceedingAllowed .civilPersonal 1 = false ∧ ProceedingAllowed .civilPersonal 2 = true := by
+        decide
 theorem government_still_suable : ProceedingAllowed .againstGovernment 0 = true := rfl
 
-/-- Art. 361(1) first proviso: the President's conduct may be reviewed by a body designated by either
+/-- Art. 361(1) first proviso: the President's conduct may be reviewed by a body designated by
+either
 House for investigating a charge under Art. 61 (impeachment). -/
 def ConductReviewableUnderArt61 (bodyDesignatedByHouse : Bool) : Bool := bodyDesignatedByHouse
 
-/-- Art. 361A: publication of a substantially true report of Parliamentary/Legislative proceedings is
+/-- Art. 361A: publication of a substantially true report of Parliamentary/Legislative proceedings
+is
 protected, unless made with malice, and not for secret sittings. -/
 def ReportProtected (substantiallyTrue malice secretSitting : Bool) : Bool :=
   substantiallyTrue && !malice && !secretSitting
@@ -52,12 +64,14 @@ theorem malicious_report_unprotected (t s : Bool) : ReportProtected t true s = f
   simp [ReportProtected]
 
 /-- Art. 361B: a member disqualified under the Tenth Schedule is also disqualified from any
-remunerative political post until his term would expire or he is re-elected, whichever is earlier. -/
+remunerative political post until his term would expire or he is re-elected, whichever is earlier.
+-/
 def DisqualifiedFromPoliticalPost (monthsSinceDisqualification remainingTermMonths : Nat)
     (reelected : Bool) : Bool :=
   decide (monthsSinceDisqualification < remainingTermMonths) && !reelected
 
-theorem reelection_ends_disqualification (m r : Nat) : DisqualifiedFromPoliticalPost m r true = false := by
+theorem reelection_ends_disqualification (m r : Nat) :
+    DisqualifiedFromPoliticalPost m r true = false := by
   simp [DisqualifiedFromPoliticalPost]
 
 /-- Art. 363: no court has jurisdiction in disputes arising out of pre-Constitution treaties with
@@ -66,7 +80,8 @@ def CourtHasJurisdictionOverRulerTreaty (viaArt143Reference : Bool) : Bool := vi
 
 theorem courts_barred_from_ruler_treaties : CourtHasJurisdictionOverRulerTreaty false = false := rfl
 
-/-- Art. 365: failure to comply with a Union direction entitles the President to hold that the State's
+/-- Art. 365: failure to comply with a Union direction entitles the President to hold that the
+State's
 Government cannot be carried on in accordance with the Constitution — a gateway to Art. 356. -/
 def MayInvokeArt356Via365 (stateDefiedUnionDirection : Bool) : Bool := stateDefiedUnionDirection
 
@@ -96,7 +111,8 @@ theorem art369_sunset : Art369Active 19540101 = true ∧ Art369Active 19550126 =
 (Art. 372(1): existing laws continue until altered or repealed by a competent authority). -/
 def MayAdaptExistingLaw (date : Nat) : Bool := decide (date < 19530126)
 
-theorem adaptation_window : MayAdaptExistingLaw 19521231 = true ∧ MayAdaptExistingLaw 19530126 = false := by
+theorem adaptation_window : MayAdaptExistingLaw 19521231 = true ∧
+    MayAdaptExistingLaw 19530126 = false := by
   decide
 
 def ExistingLawContinues (alteredOrRepealed : Bool) : Bool := !alteredOrRepealed
@@ -130,7 +146,8 @@ theorem eleven_special_provision_articles : specialProvisionArticles.length = 11
 
 /-- Art. 394: certain articles came into force at once (on 26 November 1949); the rest on 26 January
 1950, "the commencement of this Constitution". -/
-def articlesInForceAtOnce : List Nat := [394, 5, 6, 7, 8, 9, 60, 324, 366, 367, 379, 380, 388, 391, 392, 393]
+def articlesInForceAtOnce : List Nat := [394, 5, 6, 7, 8, 9, 60, 324, 366, 367, 379, 380, 388, 391,
+    392, 393]
 
 def adoptionDate : Nat := 19491126
 
@@ -146,21 +163,25 @@ theorem art_14_not_in_force_before_commencement : InForce 14 19491201 = false :=
 theorem art_324_in_force_at_once : InForce 324 19491201 = true := by decide
 theorem art_14_in_force_on_commencement : InForce 14 19500126 = true := by decide
 
-/-- Art. 394A: the Hindi translation, published under the President's authority, is the authoritative
+/-- Art. 394A: the Hindi translation, published under the President's authority, is the
+authoritative
 Hindi text and has the same meaning as the original. -/
-def HindiTextAuthoritative (publishedUnderPresidentsAuthority : Bool) : Bool := publishedUnderPresidentsAuthority
+def HindiTextAuthoritative (publishedUnderPresidentsAuthority : Bool) : Bool :=
+    publishedUnderPresidentsAuthority
 
 /-- Art. 395: the Indian Independence Act, 1947 and the Government of India Act, 1935 (with their
 amendments), are repealed — except the Abolition of Privy Council Jurisdiction Act, 1949. -/
 inductive Enactment
-  | indianIndependenceAct1947 | govtOfIndiaAct1935 | amendingActs1935 | abolitionOfPrivyCouncilAct1949
+  | indianIndependenceAct1947 | govtOfIndiaAct1935 | amendingActs1935 |
+      abolitionOfPrivyCouncilAct1949
   deriving DecidableEq, Repr
 
 def RepealedByArt395 : Enactment → Bool
   | .abolitionOfPrivyCouncilAct1949 => false
   | _ => true
 
-theorem privy_council_abolition_survives : RepealedByArt395 .abolitionOfPrivyCouncilAct1949 = false := rfl
+theorem privy_council_abolition_survives :
+    RepealedByArt395 .abolitionOfPrivyCouncilAct1949 = false := rfl
 theorem govt_of_india_act_repealed : RepealedByArt395 .govtOfIndiaAct1935 = true := rfl
 
 end IndianConstitutionPartsXIX_XXI_XXII

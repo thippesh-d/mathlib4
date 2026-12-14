@@ -1,15 +1,25 @@
 /-
+Copyright (c) 2026 The Authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude Code
+-/
+module
+
+/-!
 Semantic model of selected Schedules of the Constitution of India (text as on 10 September 2026):
 the Fourth Schedule (allocation of seats in the Council of States), the Seventh Schedule (the three
 Lists), the Eighth Schedule (languages), the Tenth Schedule (anti-defection), and the Eleventh and
 Twelfth Schedules (functions of Panchayats and Municipalities).
 
-The First (States and Union territories), Second, Third, Fifth, Sixth and Ninth Schedules are indexed
+The First (States and Union territories), Second, Third, Fifth, Sixth and Ninth Schedules are
+indexed
 in `IndianConstitutionIndex.lean`; their detailed content (territories, oaths, emoluments, tribal
 areas, validated Acts) is long administrative text and is not formalised.
 The Fourth Schedule table below is transcribed from the official text and its total is checked.
 No Mathlib import.
 -/
+
+@[expose] public section
 
 namespace IndianConstitutionSchedules
 
@@ -54,7 +64,8 @@ def lastEntry : String → Nat
   | "Concurrent" => 47
   | _ => 0
 
-theorem list_sizes : lastEntry "Union" = 97 ∧ lastEntry "State" = 66 ∧ lastEntry "Concurrent" = 47 := by
+theorem list_sizes : lastEntry "Union" = 97 ∧ lastEntry "State" = 66 ∧
+    lastEntry "Concurrent" = 47 := by
   decide
 
 /-- Residuary subjects (Union List entry 97, Art. 248) lie with Parliament: "any other matter not
@@ -84,7 +95,8 @@ def LanguagesFedToHindi : List Language := eighthSchedule
 
 /-! ## Tenth Schedule: disqualification on ground of defection -/
 
-/-- Paragraph 2(1): a member belonging to a political party is disqualified (a) if he has voluntarily
+/-- Paragraph 2(1): a member belonging to a political party is disqualified (a) if he has
+voluntarily
 given up membership of the party, or (b) if he votes or abstains contrary to the party's direction
 without prior permission and the act is not condoned within fifteen days. -/
 structure MemberConduct where
@@ -125,7 +137,8 @@ theorem nominated_member_six_months :
 /-- Paragraph 4: no disqualification on a *merger* of the original political party, which is deemed
 to have taken place if and only if not less than two-thirds of the members of the legislature party
 agree to it.  (The earlier one-third "split" paragraph 3 was omitted by the 91st Amendment.) -/
-def MergerDeemed (agreeing legislaturePartySize : Nat) : Prop := 2 * legislaturePartySize ≤ 3 * agreeing
+def MergerDeemed (agreeing legislaturePartySize : Nat) : Prop :=
+    2 * legislaturePartySize ≤ 3 * agreeing
 
 instance (a n : Nat) : Decidable (MergerDeemed a n) := by unfold MergerDeemed; infer_instance
 
@@ -152,11 +165,13 @@ def decider : DefectionDecider := .chairmanOrSpeaker
 
 /-! ## Eleventh and Twelfth Schedules -/
 
-/-- Eleventh Schedule (Art. 243G): 29 matters for Panchayats; Twelfth Schedule (Art. 243W): 18 matters
+/-- Eleventh Schedule (Art. 243G): 29 matters for Panchayats; Twelfth Schedule (Art. 243W): 18
+matters
 for Municipalities. -/
 def eleventhScheduleMatters : Nat := 29
 def twelfthScheduleMatters : Nat := 18
 
-theorem panchayats_have_more_functions : twelfthScheduleMatters < eleventhScheduleMatters := by decide
+theorem panchayats_have_more_functions : twelfthScheduleMatters < eleventhScheduleMatters := by
+    decide
 
 end IndianConstitutionSchedules

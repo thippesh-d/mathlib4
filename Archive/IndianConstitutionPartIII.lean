@@ -1,4 +1,11 @@
 /-
+Copyright (c) 2026 The Authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude Code
+-/
+module
+
+/-!
 Semantic model of Part III (Fundamental Rights, Arts. 12–35) of the Constitution of India
 (text as on 10 September 2026).
 
@@ -12,6 +19,8 @@ Not modelled: Art. 12 (definition of "the State"), Arts. 31A–31C (savings of l
 Art. 19's amendment history, and the pending, not-yet-notified substitution of Art. 22(4)
 by the 44th Amendment (see footnote in the official text).  No Mathlib import.
 -/
+
+@[expose] public section
 
 namespace IndianConstitutionPartIII
 

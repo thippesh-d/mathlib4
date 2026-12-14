@@ -1,11 +1,21 @@
 /-
-Semantic model of Part I (The Union and its Territory, Arts. 1–4), Part II (Citizenship, Arts. 5–11),
+Copyright (c) 2026 The Authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude Code
+-/
+module
+
+/-!
+Semantic model of Part I (The Union and its Territory, Arts. 1–4), Part II (Citizenship, Arts.
+5–11),
 Part IV (Directive Principles of State Policy, Arts. 36–51) and Part IVA (Fundamental Duties,
 Art. 51A) of the Constitution of India (text as on 10 September 2026).
 
 Dates are encoded as `yyyymmdd` natural numbers so that the order on `Nat` is chronological.
 No Mathlib import.
 -/
+
+@[expose] public section
 
 namespace IndianConstitutionPartsI_II_IV
 
@@ -34,7 +44,8 @@ theorem five_art3_powers : art3Powers.length = 5 := by decide
 /-- Art. 3 proviso: no such Bill may be introduced except on the recommendation of the President
 and, where the proposal affects the area, boundaries or name of a State, only after the Bill has
 been referred to that State's Legislature and the period specified for its views has expired. -/
-def Art3BillMayBeIntroduced (presidentRecommends affectsAState referredToLegislature periodExpired : Bool) :
+def Art3BillMayBeIntroduced (presidentRecommends affectsAState referredToLegislature periodExpired :
+    Bool) :
     Bool :=
   presidentRecommends && (!affectsAState || (referredToLegislature && periodExpired))
 
@@ -125,19 +136,27 @@ theorem native_born_is_citizen : nativeBorn.CitizenAtCommencement = true := by d
 
 /-- A person who is not born in India and has no parent born there, resident `y` years. -/
 def residentFor (y : Nat) : Person :=
-  { nativeBorn with bornInIndia := false, parentBornInIndia := false, yearsResidentBeforeCommencement := y }
+  { nativeBorn with
+    bornInIndia := false
+    parentBornInIndia := false
+    yearsResidentBeforeCommencement := y }
 
 /-- Art. 5(c): the five-year residence boundary. -/
-theorem five_year_residence_boundary : (residentFor 5).Art5 = true ∧ (residentFor 4).Art5 = false := by
+theorem five_year_residence_boundary : (residentFor 5).Art5 = true ∧ (residentFor 4).Art5 = false :=
+    by
   decide
 
 /-- A migrant from Pakistan on the given date. -/
 def migrantOn (d : Nat) : Person :=
-  { nativeBorn with migratedFromPakistan := true, migrationDate := d, ordinarilyResidentSinceMigration := true }
+  { nativeBorn with
+    migratedFromPakistan := true
+    migrationDate := d
+    ordinarilyResidentSinceMigration := true }
 
 /-- Art. 6: the 19 July 1948 date divides the two routes: before it, residence suffices; on or
 after it, registration (which this person lacks) is required. -/
-theorem art6_date_boundary : (migrantOn 19480718).Art6 = true ∧ (migrantOn 19480719).Art6 = false := by
+theorem art6_date_boundary : (migrantOn 19480718).Art6 = true ∧ (migrantOn 19480719).Art6 = false :=
+    by
   decide
 
 /-- Art. 11: nothing in Part II derogates from Parliament's power to regulate citizenship by law
