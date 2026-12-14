@@ -141,38 +141,34 @@ def entries : List Entry := [
   ⟨10, "", "Continuance of the rights of citizenship", .PII, false⟩,
   ⟨11, "", "Parliament to regulate the right of citizenship by law", .PII, false⟩,
   ⟨12, "", "Definition", .PIII, false⟩,
-  ⟨13, "", "Laws inconsistent with or in derogation of the fundamental rights. Right to Equality",
-    .PIII, false⟩,
+  ⟨13, "", "Laws inconsistent with or in derogation of the fundamental rights", .PIII, false⟩,
   ⟨14, "", "Equality before law", .PIII, false⟩,
   ⟨15, "", "Prohibition of discrimination on grounds of religion, race, caste, sex or place of \
       birth", .PIII, false⟩,
   ⟨16, "", "Equality of opportunity in matters of public employment", .PIII, false⟩,
   ⟨17, "", "Abolition of Untouchability", .PIII, false⟩,
-  ⟨18, "", "Abolition of titles. Right to Freedom", .PIII, false⟩,
+  ⟨18, "", "Abolition of titles", .PIII, false⟩,
   ⟨19, "", "Protection of certain rights regarding freedom of speech, etc", .PIII, false⟩,
   ⟨20, "", "Protection in respect of conviction for offences", .PIII, false⟩,
   ⟨21, "", "Protection of life and personal liberty", .PIII, false⟩,
   ⟨21, "A", "Right to education", .PIII, false⟩,
-  ⟨22, "", "Protection against arrest and detention in certain cases. Right against Exploitation",
-    .PIII, false⟩,
+  ⟨22, "", "Protection against arrest and detention in certain cases", .PIII, false⟩,
   ⟨23, "", "Prohibition of traffic in human beings and forced labour", .PIII, false⟩,
-  ⟨24, "", "Prohibition of employment of children in factories, etc. Right to Freedom of Religion",
-    .PIII, false⟩,
+  ⟨24, "", "Prohibition of employment of children in factories, etc", .PIII, false⟩,
   ⟨25, "", "Freedom of conscience and free profession, practice and propagation of religion",
     .PIII, false⟩,
   ⟨26, "", "Freedom to manage religious affairs", .PIII, false⟩,
   ⟨27, "", "Freedom as to payment of taxes for promotion of any particular religion", .PIII, false⟩,
   ⟨28, "", "Freedom as to attendance at religious instruction or religious worship in certain \
-      educational institutions. Cultural and Educational Rights", .PIII, false⟩,
+      educational institutions", .PIII, false⟩,
   ⟨29, "", "Protection of interests of minorities", .PIII, false⟩,
   ⟨30, "", "Right of minorities to establish and administer educational institutions",
     .PIII, false⟩,
-  ⟨31, "", "Compulsory acquisition of property —Omitted.] Saving of Certain Laws", .PIII, true⟩,
-  ⟨31, "A", "Saving of Laws providing for acquisition of estates, etc", .PIII, false⟩,
+  ⟨31, "", "Compulsory acquisition of property", .PIII, true⟩,
+  ⟨31, "A", "Saving of laws providing for acquisition of estates, etc", .PIII, false⟩,
   ⟨31, "B", "Validation of certain Acts and Regulations", .PIII, false⟩,
   ⟨31, "C", "Saving of laws giving effect to certain directive principles", .PIII, false⟩,
-  ⟨31, "D", "Saving of laws in respect of anti-national activities.—Omitted.] Right to \
-      Constitutional Remedies", .PIII, true⟩,
+  ⟨31, "D", "Saving of laws in respect of anti-national activities", .PIII, true⟩,
   ⟨32, "", "Remedies for enforcement of rights conferred by this Part", .PIII, false⟩,
   ⟨32, "A", "Constitutional validity of State laws not to be considered in proceedings under \
       article 32", .PIII, true⟩,
@@ -191,7 +187,7 @@ def entries : List Entry := [
   ⟨41, "", "Right to work, to education and to public assistance in certain cases", .PIV, false⟩,
   ⟨42, "", "Provision for just and humane conditions of work and maternity relief", .PIV, false⟩,
   ⟨43, "", "Living wage, etc., for workers", .PIV, false⟩,
-  ⟨43, "A", "Participation of workers in management of Industries", .PIV, false⟩,
+  ⟨43, "A", "Participation of workers in management of industries", .PIV, false⟩,
   ⟨43, "B", "Promotion of co-operative societies", .PIV, false⟩,
   ⟨44, "", "Uniform civil code for the citizens", .PIV, false⟩,
   ⟨45, "", "Provision for early childhood care and education to children below the age of six \
@@ -215,7 +211,7 @@ def entries : List Entry := [
   ⟨56, "", "Term of office of President", .PV, false⟩,
   ⟨57, "", "Eligibility for re-election", .PV, false⟩,
   ⟨58, "", "Qualifications for election as President", .PV, false⟩,
-  ⟨59, "", "Conditions of President’s office", .PV, false⟩,
+  ⟨59, "", "Conditions of President's office", .PV, false⟩,
   ⟨60, "", "Oath or affirmation by the President", .PV, false⟩,
   ⟨61, "", "Procedure for impeachment of the President", .PV, false⟩,
   ⟨62, "", "Time of holding election to fill vacancy in the office of President and the term of \
@@ -226,18 +222,18 @@ def entries : List Entry := [
       vacancies in the office, or during the absence, of President", .PV, false⟩,
   ⟨66, "", "Election of Vice-President", .PV, false⟩,
   ⟨67, "", "Term of office of Vice-President", .PV, false⟩,
-  ⟨68, "", "Time of holding election to fill vacancy in the office of Vice-President and the term \
+  ⟨68, "", "Time of holding election to fill vacancy in the office of Vice- President and the term \
       of office of person elected to fill casual vacancy", .PV, false⟩,
   ⟨69, "", "Oath or affirmation by the Vice-President", .PV, false⟩,
-  ⟨70, "", "Discharge of President’s functions in other contingencies", .PV, false⟩,
+  ⟨70, "", "Discharge of President's functions in other contingencies", .PV, false⟩,
   ⟨71, "", "Matters relating to, or connected with, the election of a President or Vice-President",
     .PV, false⟩,
   ⟨72, "", "Power of President to grant pardons, etc., and to suspend, remit or commute sentences \
       in certain cases", .PV, false⟩,
-  ⟨73, "", "Extent of executive power of the Union. Council of Ministers", .PV, false⟩,
+  ⟨73, "", "Extent of executive power of the Union", .PV, false⟩,
   ⟨74, "", "Council of Ministers to aid and advise President", .PV, false⟩,
-  ⟨75, "", "Other provisions as to Ministers. The Attorney-General for India", .PV, false⟩,
-  ⟨76, "", "Attorney-General for India. Conduct of Government Business", .PV, false⟩,
+  ⟨75, "", "Other provisions as to Ministers", .PV, false⟩,
+  ⟨76, "", "Attorney-General for India", .PV, false⟩,
   ⟨77, "", "Conduct of business of the Government of India", .PV, false⟩,
   ⟨78, "", "Duties of Prime Minister as respects the furnishing of information to the President, \
       etc", .PV, false⟩,
@@ -250,8 +246,7 @@ def entries : List Entry := [
   ⟨85, "", "Sessions of Parliament, prorogation and dissolution", .PV, false⟩,
   ⟨86, "", "Right of President to address and send messages to Houses", .PV, false⟩,
   ⟨87, "", "Special address by the President", .PV, false⟩,
-  ⟨88, "", "Rights of Ministers and Attorney-General as respects Houses. Officers of Parliament",
-    .PV, false⟩,
+  ⟨88, "", "Rights of Ministers and Attorney-General as respects Houses", .PV, false⟩,
   ⟨89, "", "The Chairman and Deputy Chairman of the Council of States", .PV, false⟩,
   ⟨90, "", "Vacation and resignation of, and removal from, the office of Deputy Chairman",
     .PV, false⟩,
@@ -268,30 +263,29 @@ def entries : List Entry := [
       from office is under consideration", .PV, false⟩,
   ⟨97, "", "Salaries and allowances of the Chairman and Deputy Chairman and the Speaker and Deputy \
       Speaker", .PV, false⟩,
-  ⟨98, "", "Secretariat of Parliament. Conduct of Business", .PV, false⟩,
+  ⟨98, "", "Secretariat of Parliament", .PV, false⟩,
   ⟨99, "", "Oath or affirmation by members", .PV, false⟩,
-  ⟨100, "", "Voting in Houses, power of Houses to act notwithstanding vacancies and quorum. \
-      Disqualifications of Members", .PV, false⟩,
+  ⟨100, "", "Voting in Houses, power of Houses to act notwithstanding vacancies and quorum",
+    .PV, false⟩,
   ⟨101, "", "Vacation of seats", .PV, false⟩,
   ⟨102, "", "Disqualifications for membership", .PV, false⟩,
   ⟨103, "", "Decision on questions as to disqualifications of members", .PV, false⟩,
   ⟨104, "", "Penalty for sitting and voting before making oath or affirmation under article 99 or \
-      when not qualified or when disqualified. Powers, Privileges and Immunities of Parliament and \
-      its Members", .PV, false⟩,
+      when not qualified or when disqualified", .PV, false⟩,
   ⟨105, "", "Powers, privileges, etc., of the Houses of Parliament and of the members and \
       committees thereof", .PV, false⟩,
-  ⟨106, "", "Salaries and allowances of members. Legislative Procedure", .PV, false⟩,
+  ⟨106, "", "Salaries and allowances of members", .PV, false⟩,
   ⟨107, "", "Provisions as to introduction and passing of Bills", .PV, false⟩,
   ⟨108, "", "Joint sitting of both Houses in certain cases", .PV, false⟩,
   ⟨109, "", "Special procedure in respect of Money Bills", .PV, false⟩,
   ⟨110, "", "Definition of “Money Bills”", .PV, false⟩,
-  ⟨111, "", "Assent to Bills. Procedure in Financial Matters", .PV, false⟩,
+  ⟨111, "", "Assent to Bills", .PV, false⟩,
   ⟨112, "", "Annual financial statement", .PV, false⟩,
   ⟨113, "", "Procedure in Parliament with respect to estimates", .PV, false⟩,
   ⟨114, "", "Appropriation Bills", .PV, false⟩,
   ⟨115, "", "Supplementary, additional or excess grants", .PV, false⟩,
   ⟨116, "", "Votes on account, votes of credit and exceptional grants", .PV, false⟩,
-  ⟨117, "", "Special provisions as to financial Bills. Procedure Generally", .PV, false⟩,
+  ⟨117, "", "Special provisions as to financial Bills", .PV, false⟩,
   ⟨118, "", "Rules of procedure", .PV, false⟩,
   ⟨119, "", "Regulation by law of procedure in Parliament in relation to financial business",
     .PV, false⟩,
@@ -348,16 +342,16 @@ def entries : List Entry := [
   ⟨155, "", "Appointment of Governor", .PVI, false⟩,
   ⟨156, "", "Term of office of Governor", .PVI, false⟩,
   ⟨157, "", "Qualifications for appointment as Governor", .PVI, false⟩,
-  ⟨158, "", "Conditions of Governor’s office", .PVI, false⟩,
+  ⟨158, "", "Conditions of Governor's office", .PVI, false⟩,
   ⟨159, "", "Oath or affirmation by the Governor", .PVI, false⟩,
   ⟨160, "", "Discharge of the functions of the Governor in certain contingencies", .PVI, false⟩,
   ⟨161, "", "Power of Governor to grant pardons, etc., and to suspend, remit or commute sentences \
       in certain cases", .PVI, false⟩,
-  ⟨162, "", "Extent of executive power of State. Council of Ministers", .PVI, false⟩,
+  ⟨162, "", "Extent of executive power of State", .PVI, false⟩,
   ⟨163, "", "Council of Ministers to aid and advise Governor", .PVI, false⟩,
-  ⟨164, "", "Other provisions as to Ministers. The Advocate-General for the State", .PVI, false⟩,
-  ⟨165, "", "Advocate-General for the State. Conduct of Government Business", .PVI, false⟩,
-  ⟨166, "", "Conduct of business of the Government of a State", .PVI, false⟩,
+  ⟨164, "", "Other provisions as to Ministers", .PVI, false⟩,
+  ⟨165, "", "Advocate-General for the State", .PVI, false⟩,
+  ⟨166, "", "Conduct of Business of the Government of a State", .PVI, false⟩,
   ⟨167, "", "Duties of Chief Minister as respects the furnishing of information to Governor, etc",
     .PVI, false⟩,
   ⟨168, "", "Constitution of Legislatures in States", .PVI, false⟩,
@@ -369,8 +363,7 @@ def entries : List Entry := [
   ⟨174, "", "Sessions of the State Legislature, prorogation and dissolution", .PVI, false⟩,
   ⟨175, "", "Right of Governor to address and send messages to the House or Houses", .PVI, false⟩,
   ⟨176, "", "Special address by the Governor", .PVI, false⟩,
-  ⟨177, "", "Rights of Ministers and Advocate-General as respects the Houses. Officers of the \
-      State Legislature", .PVI, false⟩,
+  ⟨177, "", "Rights of Ministers and Advocate-General as respects the Houses", .PVI, false⟩,
   ⟨178, "", "The Speaker and Deputy Speaker of the Legislative Assembly", .PVI, false⟩,
   ⟨179, "", "Vacation and resignation of, and removal from, the offices of Speaker and Deputy \
       Speaker", .PVI, false⟩,
@@ -387,32 +380,31 @@ def entries : List Entry := [
       from office is under consideration", .PVI, false⟩,
   ⟨186, "", "Salaries and allowances of the Speaker and Deputy Speaker and the Chairman and Deputy \
       Chairman", .PVI, false⟩,
-  ⟨187, "", "Secretariat of State Legislature. Conduct of Business", .PVI, false⟩,
+  ⟨187, "", "Secretariat of State Legislature", .PVI, false⟩,
   ⟨188, "", "Oath or affirmation by members", .PVI, false⟩,
-  ⟨189, "", "Voting in Houses, power of Houses to act notwithstanding vacancies and quorum. \
-      Disqualifications of Members", .PVI, false⟩,
+  ⟨189, "", "Voting in Houses, power of Houses to act notwithstanding vacancies and quorum",
+    .PVI, false⟩,
   ⟨190, "", "Vacation of seats", .PVI, false⟩,
   ⟨191, "", "Disqualifications for membership", .PVI, false⟩,
   ⟨192, "", "Decision on questions as to disqualifications of members", .PVI, false⟩,
   ⟨193, "", "Penalty for sitting and voting before making oath or affirmation under article 188 or \
-      when not qualified or when disqualified. Powers, privileges and immunities of State \
-      Legislatures and their Members", .PVI, false⟩,
+      when not qualified or when disqualified", .PVI, false⟩,
   ⟨194, "", "Powers, privileges, etc., of the Houses of Legislatures and of the members and \
       committees thereof", .PVI, false⟩,
-  ⟨195, "", "Salaries and allowances of members. Legislative Procedure", .PVI, false⟩,
+  ⟨195, "", "Salaries and allowances of members", .PVI, false⟩,
   ⟨196, "", "Provisions as to introduction and passing of Bills", .PVI, false⟩,
   ⟨197, "", "Restriction on powers of Legislative Council as to Bills other than Money Bills",
     .PVI, false⟩,
   ⟨198, "", "Special procedure in respect of Money Bills", .PVI, false⟩,
   ⟨199, "", "Definition of “Money Bills”", .PVI, false⟩,
   ⟨200, "", "Assent to Bills", .PVI, false⟩,
-  ⟨201, "", "Bills reserved for consideration. Procedure in Financial Matters", .PVI, false⟩,
+  ⟨201, "", "Bills reserved for consideration", .PVI, false⟩,
   ⟨202, "", "Annual financial statement", .PVI, false⟩,
   ⟨203, "", "Procedure in Legislature with respect to estimates", .PVI, false⟩,
   ⟨204, "", "Appropriation Bills", .PVI, false⟩,
   ⟨205, "", "Supplementary, additional or excess grants", .PVI, false⟩,
   ⟨206, "", "Votes on account, votes of credit and exceptional grants", .PVI, false⟩,
-  ⟨207, "", "Special provisions as to financial Bills. Procedure Generally", .PVI, false⟩,
+  ⟨207, "", "Special provisions as to financial Bills", .PVI, false⟩,
   ⟨208, "", "Rules of procedure", .PVI, false⟩,
   ⟨209, "", "Regulation by law of procedure in the Legislature of the State in relation to \
       financial business", .PVI, false⟩,
@@ -444,7 +436,7 @@ def entries : List Entry := [
   ⟨229, "", "Officers and servants and the expenses of High Courts", .PVI, false⟩,
   ⟨230, "", "Extension of jurisdiction of High Courts to Union territories", .PVI, false⟩,
   ⟨231, "", "Establishment of a common High Court for two or more States", .PVI, false⟩,
-  ⟨232, "", "Articles 230, 231 and 232 substituted by articles 230 and 231]", .PVI, false⟩,
+  ⟨232, "", "Interpretation", .PVI, true⟩,
   ⟨233, "", "Appointment of district judges", .PVI, false⟩,
   ⟨233, "A", "Validation of appointments of, and judgments, etc., delivered by, certain district \
       judges", .PVI, false⟩,
@@ -499,7 +491,7 @@ def entries : List Entry := [
   ⟨243, "ZE", "Committee for Metropolitan planning", .PIXA, false⟩,
   ⟨243, "ZF", "Continuance of existing laws and Municipalities", .PIXA, false⟩,
   ⟨243, "ZG", "Bar to interference by courts in electoral matters", .PIXA, false⟩,
-  ⟨243, "ZH", "Definitions", .PIXB, false⟩,
+  ⟨243, "ZH", "Definitions. 243Z-I.  Incorporation of co-operative societies", .PIXB, false⟩,
   ⟨243, "ZJ", "Number and term of members of board and its office bearers", .PIXB, false⟩,
   ⟨243, "ZK", "Election of members of board", .PIXB, false⟩,
   ⟨243, "ZL", "Supersession and suspension of board and interim management", .PIXB, false⟩,
@@ -541,21 +533,20 @@ def entries : List Entry := [
   ⟨258, "A", "Power of the States to entrust functions to the Union", .PXI, false⟩,
   ⟨259, "", "Armed Forces in States in Part B of the First Schedule", .PXI, true⟩,
   ⟨260, "", "Jurisdiction of the Union in relation to territories outside India", .PXI, false⟩,
-  ⟨261, "", "Public acts, records and judicial proceedings. Disputes relating to Waters",
+  ⟨261, "", "Public acts, records and judicial proceedings", .PXI, false⟩,
+  ⟨262, "", "Adjudication of disputes relating to waters of inter-State rivers or river valleys",
     .PXI, false⟩,
-  ⟨262, "", "Adjudication of disputes relating to waters of inter-State rivers or river valleys. \
-      Co-ordination between States", .PXI, false⟩,
   ⟨263, "", "Provisions with respect to an inter-State Council", .PXI, false⟩,
   ⟨264, "", "Interpretation", .PXII, false⟩,
   ⟨265, "", "Taxes not to be imposed save by authority of law", .PXII, false⟩,
   ⟨266, "", "Consolidated Funds and public accounts of India and of the States", .PXII, false⟩,
-  ⟨267, "", "Contingency Fund. Distribution of Revenues between the Union and the States",
-    .PXII, false⟩,
+  ⟨267, "", "Contingency Fund", .PXII, false⟩,
   ⟨268, "", "Duties levied by the Union but collected and appropriated by the States",
     .PXII, false⟩,
-  ⟨268, "A", "Service tax levied by Union and collected by the Union and the States", .PXII, true⟩,
+  ⟨268, "A", "Service tax levied by Union and collected and appropriated by the Union and the \
+      States", .PXII, true⟩,
   ⟨269, "", "Taxes levied and collected by the Union but assigned to the States", .PXII, false⟩,
-  ⟨269, "A", "Levy and collection of goods and services tax in course of inter- State trade or \
+  ⟨269, "A", "Levy and collection of goods and services tax in course of inter-State trade or \
       commerce", .PXII, false⟩,
   ⟨270, "", "Taxes levied and distributed between the Union and the States", .PXII, false⟩,
   ⟨271, "", "Surcharge on certain duties and taxes for purposes of the Union", .PXII, false⟩,
@@ -572,12 +563,11 @@ def entries : List Entry := [
   ⟨279, "", "Calculation of “net proceeds”, etc", .PXII, false⟩,
   ⟨279, "A", "Goods and Services Tax Council", .PXII, false⟩,
   ⟨280, "", "Finance Commission", .PXII, false⟩,
-  ⟨281, "", "Recommendations of the Finance Commission. Miscellaneous Financial Provisions",
-    .PXII, false⟩,
+  ⟨281, "", "Recommendations of the Finance Commission", .PXII, false⟩,
   ⟨282, "", "Expenditure defrayable by the Union or a State out of its revenues", .PXII, false⟩,
   ⟨283, "", "Custody, etc., of Consolidated Funds, Contingency Funds and moneys credited to the \
       public accounts", .PXII, false⟩,
-  ⟨284, "", "Custody of suitors’ deposits and other moneys received by public servants and courts",
+  ⟨284, "", "Custody of suitors' deposits and other moneys received by public servants and courts",
     .PXII, false⟩,
   ⟨285, "", "Exemption of property of the Union from State taxation", .PXII, false⟩,
   ⟨286, "", "Restrictions as to imposition of tax on the sale or purchase of goods", .PXII, false⟩,
@@ -652,7 +642,7 @@ def entries : List Entry := [
   ⟨330, "", "Reservation of seats for Scheduled Castes and Scheduled Tribes in the House of the \
       People", .PXVI, false⟩,
   ⟨330, "A", "Reservation of seats for women in the House of the People", .PXVI, false⟩,
-  ⟨331, "", "Representation of the Anglo-Indian community in the House of the People",
+  ⟨331, "", "Representation of the Anglo-Indian Community in the House of the People",
     .PXVI, false⟩,
   ⟨332, "", "Reservation of seats for Scheduled Castes and Scheduled Tribes in the Legislative \
       Assemblies of the States", .PXVI, false⟩,
@@ -666,7 +656,7 @@ def entries : List Entry := [
   ⟨335, "", "Claims of Scheduled Castes and Scheduled Tribes to services and posts", .PXVI, false⟩,
   ⟨336, "", "Special provision for Anglo-Indian community in certain services", .PXVI, false⟩,
   ⟨337, "", "Special provision with respect to educational grants for the benefit of Anglo-Indian \
-      Community", .PXVI, false⟩,
+      community", .PXVI, false⟩,
   ⟨338, "", "National Commission for Scheduled Castes", .PXVI, false⟩,
   ⟨338, "A", "National Commission for Scheduled Tribes", .PXVI, false⟩,
   ⟨338, "B", "National Commission for Backward Classes", .PXVI, false⟩,
@@ -734,7 +724,7 @@ def entries : List Entry := [
   ⟨371, "G", "Special provision with respect to the State of Mizoram", .PXXI, false⟩,
   ⟨371, "H", "Special provision with respect to the State of Arunachal Pradesh", .PXXI, false⟩,
   ⟨371, "I", "Special provision with respect to the State of Goa", .PXXI, false⟩,
-  ⟨371, "J", "Special provisions with respect to the State of Karnataka", .PXXI, false⟩,
+  ⟨371, "J", "Special provisions with respect to State of Karnataka", .PXXI, false⟩,
   ⟨372, "", "Continuance in force of existing laws and their adaptation", .PXXI, false⟩,
   ⟨372, "A", "Power of the President to adapt laws", .PXXI, false⟩,
   ⟨373, "", "Power of President to make order in respect of persons under preventive detention in \
@@ -761,8 +751,8 @@ def entries : List Entry := [
   ⟨386, "", "Council of Ministers for States in Part B of the First Schedule", .PXXI, true⟩,
   ⟨387, "", "Special provision as to determination of population for the purposes of certain \
       elections", .PXXI, true⟩,
-  ⟨388, "", "Provisions as to the filling of casual vacancies in the provisional Parliament     \
-      and         provisional     Legislatures    of the States", .PXXI, true⟩,
+  ⟨388, "", "Provisions as to the filling of casual vacancies in the provisional Parliament and \
+      provisional Legislatures of the States", .PXXI, true⟩,
   ⟨389, "", "Provision as to Bills pending in the Dominion Legislatures and in the Legislatures of \
       Provinces and Indian States", .PXXI, true⟩,
   ⟨390, "", "Money received or raised or expenditure incurred between the commencement of the \
@@ -817,8 +807,8 @@ def noGaps : Bool := (List.range 395).all fun n => entries.any fun e => e.num ==
 def countIn (p : Part) : Nat := (entries.filter fun e => e.part == p).length
 
 theorem entries_length : entries.length = 503 := by decide +kernel
-theorem omitted_count : (entries.filter (·.omitted)).length = 34 := by decide +kernel
-theorem active_count : (entries.filter (!·.omitted)).length = 469 := by decide +kernel
+theorem omitted_count : (entries.filter (·.omitted)).length = 35 := by decide +kernel
+theorem active_count : (entries.filter (!·.omitted)).length = 468 := by decide +kernel
 theorem entries_strictly_sorted : strictlySorted entries = true := by decide +kernel
 theorem numbering_has_no_gaps : noGaps = true := by decide +kernel
 theorem last_article : (entries.getLast?.map (·.num)) = some 395 := by decide +kernel
