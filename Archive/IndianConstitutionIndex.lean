@@ -664,7 +664,7 @@ theorem numbering_has_no_gaps : noGaps = true := by decide +kernel
 theorem last_article : (entries.getLast?.map (·.num)) = some 395 := by decide +kernel
 theorem twenty_six_parts : Part.all.length = 26 := by decide +kernel
 theorem twelve_schedules : schedules.length = 12 := by decide +kernel
-/-- Every Part occurs in `Part.all`, and Part VII is the only Part with a single, omitted article. -/
+/-- Sizes of some Parts (counting lettered and omitted articles). -/
 theorem part_III_size : countIn .PIII = 30 := by decide +kernel
 theorem part_V_size : countIn .PV = 107 := by decide +kernel
 theorem part_XX_size : countIn .PXX = 1 := by decide +kernel
